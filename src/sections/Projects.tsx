@@ -1,15 +1,32 @@
+import { useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
+  ArrowLeft,
+  ArrowRight,
+  Bot,
   BriefcaseBusiness,
   Building2,
+  Cake,
+  CalendarDays,
+  Car,
+  CheckSquare,
   ChevronDown,
   Code2,
+  Globe,
+  Lock,
   MonitorCog,
   Paintbrush,
+  ShieldCheck,
   ShoppingBag,
+  Smartphone,
 } from 'lucide-react'
 import ScrollReveal from '../components/ScrollReveal'
-import { projectFilters, projects } from '../data/portfolio'
+import {
+  academicProjects,
+  learningProjects,
+  projectFilters,
+  projects,
+} from '../data/portfolio'
 
 const iconMap = {
   building: Building2,
@@ -17,6 +34,20 @@ const iconMap = {
   paintbrush: Paintbrush,
   briefcase: BriefcaseBusiness,
   monitor: MonitorCog,
+}
+
+const academicIconMap = {
+  smartphone: Smartphone,
+  shield: ShieldCheck,
+  cake: Cake,
+  checksquare: CheckSquare,
+  car: Car,
+}
+
+const learningIconMap = {
+  bot: Bot,
+  lock: Lock,
+  globe: Globe,
 }
 
 interface ProjectsProps {
@@ -32,10 +63,19 @@ export default function Projects({
   activeProjectName,
   onToggleProject,
 }: ProjectsProps) {
+  const railRef = useRef<HTMLDivElement | null>(null)
+
   const visibleProjects =
     activeFilter === 'All'
       ? projects
       : projects.filter((p) => p.stackGroup === activeFilter)
+
+  const scrollRail = (direction: 'left' | 'right') => {
+    const el = railRef.current
+    if (!el) return
+    const delta = direction === 'right' ? 400 : -400
+    el.scrollBy({ left: delta, behavior: 'smooth' })
+  }
 
   return (
     <section className="section-padding projects-section" id="projects">
@@ -44,7 +84,7 @@ export default function Projects({
         <ScrollReveal>
           <div className="section-label">
             <span>05 / PROJECTS</span>
-            <span>SELECTED WORK · 01—05</span>
+            <span>CLIENT · ACADEMIC · LEARNING</span>
           </div>
         </ScrollReveal>
 
@@ -53,12 +93,12 @@ export default function Projects({
             <div className="projects-heading-top">
               <div>
                 <h2>
-                  Projects & <span>Experience.</span>
+                  Projects & <span>Work.</span>
                 </h2>
                 <p>
-                  Explore the client applications and full-stack software
-                  solutions I have built. Select a project row to view
-                  architecture, contribution, and stack details.
+                  Production client applications across Laravel and MERN,
+                  a horizontal scrolling showcase for academic & internship
+                  builds, and self-directed learning experiments.
                 </p>
               </div>
 
@@ -80,6 +120,7 @@ export default function Projects({
           </div>
         </ScrollReveal>
 
+        {/* Client & Personal Key Projects Accordion */}
         <div className="projects-accordion">
           {visibleProjects.map((project) => {
             const isOpen = activeProjectName === project.name
@@ -209,6 +250,139 @@ export default function Projects({
             )
           })}
         </div>
+
+        {/* Academic & Internship Projects — Horizontal Scrolling Showcase Rail */}
+        <ScrollReveal delay={0.1}>
+          <div className="subprojects-block">
+            <div className="subprojects-header">
+              <div>
+                <p className="experience-eyebrow">HORIZONTAL SHOWCASE · SWIPE OR SCROLL</p>
+                <h3>
+                  Internship & <span>Academic Projects.</span>
+                </h3>
+              </div>
+
+              <div className="rail-controls">
+                <span className="rail-hint">Scroll →</span>
+                <button
+                  type="button"
+                  className="rail-arrow-btn"
+                  onClick={() => scrollRail('left')}
+                  aria-label="Scroll projects left"
+                >
+                  <ArrowLeft size={16} />
+                </button>
+                <button
+                  type="button"
+                  className="rail-arrow-btn"
+                  onClick={() => scrollRail('right')}
+                  aria-label="Scroll projects right"
+                >
+                  <ArrowRight size={16} />
+                </button>
+              </div>
+            </div>
+
+            <div className="horizontal-project-rail" ref={railRef}>
+              {academicProjects.map((item) => {
+                const Icon = academicIconMap[item.iconName]
+                return (
+                  <article
+                    key={item.number}
+                    className={`rail-project-card ${item.featured ? 'featured' : ''}`}
+                  >
+                    <div className="academic-card-top">
+                      <div className="academic-icon">
+                        <Icon size={20} strokeWidth={1.7} />
+                      </div>
+                      {item.badge ? (
+                        <span className="academic-featured-badge">{item.badge}</span>
+                      ) : (
+                        <span className="academic-type-tag">{item.type}</span>
+                      )}
+                    </div>
+
+                    <div className="academic-meta-line">
+                      <span>{item.number} · {item.type}</span>
+                      <span className="academic-period">
+                        <CalendarDays size={12} />
+                        {item.period}
+                      </span>
+                    </div>
+
+                    <h4>{item.name}</h4>
+                    <p className="academic-summary">{item.summary}</p>
+                    <p className="academic-details">{item.details}</p>
+
+                    <div className="project-highlights compact">
+                      {item.highlights.map((h) => (
+                        <span key={h}>{h}</span>
+                      ))}
+                    </div>
+
+                    <div className="experience-tech academic-tech">
+                      {item.technologies.map((tech) => (
+                        <span key={tech}>{tech}</span>
+                      ))}
+                    </div>
+                  </article>
+                )
+              })}
+            </div>
+          </div>
+        </ScrollReveal>
+
+        {/* Own Learning Projects — Slim Editorial Strips */}
+        <ScrollReveal delay={0.12}>
+          <div className="subprojects-block">
+            <div className="subprojects-header">
+              <div>
+                <p className="experience-eyebrow">SELF-DIRECTED EXPLORATION</p>
+                <h3>
+                  Own Learning <span>Projects.</span>
+                </h3>
+              </div>
+              <p className="subprojects-intro">
+                Hands-on experiments built to sharpen JavaScript logic, AI API
+                integration, password security validation, and Web 2.0 UX.
+              </p>
+            </div>
+
+            <div className="learning-ledger">
+              {learningProjects.map((item) => {
+                const Icon = learningIconMap[item.iconName]
+                return (
+                  <article key={item.number} className="learning-ledger-row">
+                    <div className="learning-ledger-head">
+                      <div className="academic-icon">
+                        <Icon size={19} strokeWidth={1.7} />
+                      </div>
+                      <div>
+                        <span className="learning-tag-inline">{item.number} · {item.tag}</span>
+                        <h4>{item.name}</h4>
+                      </div>
+                    </div>
+
+                    <div className="learning-ledger-body">
+                      <p>{item.summary}</p>
+                      <div className="learning-chips">
+                        {item.learnings.map((l) => (
+                          <span key={l}>{l}</span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="learning-ledger-tech">
+                      {item.technologies.map((tech) => (
+                        <span key={tech}>{tech}</span>
+                      ))}
+                    </div>
+                  </article>
+                )
+              })}
+            </div>
+          </div>
+        </ScrollReveal>
 
         <div className="projects-end-note">
           <span>DESIGNED · DEVELOPED · CONTINUOUSLY IMPROVING</span>

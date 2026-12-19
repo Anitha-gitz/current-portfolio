@@ -6,6 +6,7 @@ import {
   Copy,
   Mail,
   MapPin,
+  Phone,
   Send,
 } from 'lucide-react'
 import ScrollReveal from '../components/ScrollReveal'
@@ -59,7 +60,7 @@ export default function Contact() {
 
         <ScrollReveal>
           <div className="section-label">
-            <span>06 / CONTACT</span>
+            <span>07 / CONTACT</span>
             <span>GET IN TOUCH</span>
           </div>
         </ScrollReveal>
@@ -72,9 +73,9 @@ export default function Contact() {
                 Let's build something <span>together.</span>
               </h2>
               <p className="contact-intro">
-                Available for full-stack developer roles, business web
-                applications, and collaborative engineering teams. Reach out
-                directly or choose a topic to send a quick message.
+                Immediate joiner available for full-stack developer roles,
+                business web applications, and collaborative engineering teams.
+                Reach out directly or choose a topic to send a quick message.
               </p>
 
               <div className="contact-methods">
@@ -95,6 +96,16 @@ export default function Contact() {
                     {copied ? <Check size={15} /> : <Copy size={15} />}
                     <span>{copied ? 'Copied' : 'Copy'}</span>
                   </button>
+                </div>
+
+                <div className="contact-method-card">
+                  <div className="contact-method-icon">
+                    <Phone size={19} strokeWidth={1.7} />
+                  </div>
+                  <div className="contact-method-body">
+                    <span>PHONE</span>
+                    <a href={`tel:+91${profileMeta.phone}`}>+91 {profileMeta.phone}</a>
+                  </div>
                 </div>
 
                 <div className="contact-method-card">
@@ -138,7 +149,7 @@ export default function Contact() {
                 <span>SEND A MESSAGE</span>
                 <span className="contact-status-badge">
                   <span className="availability-dot" />
-                  AVAILABLE FOR WORK
+                  IMMEDIATE JOINER
                 </span>
               </div>
 

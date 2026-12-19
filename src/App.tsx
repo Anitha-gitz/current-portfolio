@@ -1,12 +1,14 @@
 import { useState } from "react"
 import Footer from "./components/Footer"
 import Navbar from "./components/Navbar"
+import PageLoader from "./components/PageLoader"
 import About from "./sections/About"
 import Hero from "./sections/Hero"
 import Experience from "./sections/Experience"
-import Education from "./sections/Education"
+import WebDeveloper from "./sections/WebDeveloper"
 import Skills from "./sections/Skills"
 import Projects from "./sections/Projects"
+import Education from "./sections/Education"
 import Contact from "./sections/Contact"
 
 function App() {
@@ -20,12 +22,19 @@ function App() {
 
   return (
     <>
+      <PageLoader />
+      <div className="ambient-bg" aria-hidden="true">
+        <span className="ambient-orb orb-wine" />
+        <span className="ambient-orb orb-gold" />
+        <span className="ambient-orb orb-plum" />
+        <span className="ambient-grid" />
+      </div>
       <Navbar />
       <main>
         <Hero />
         <About />
         <Experience />
-        <Education />
+        <WebDeveloper />
         <Skills onSelectProject={handleSelectProjectFromSkills} />
         <Projects
           activeFilter={projectFilter}
@@ -38,6 +47,7 @@ function App() {
             setActiveProjectName((current) => (current === name ? null : name))
           }
         />
+        <Education />
         <Contact />
       </main>
       <Footer />
