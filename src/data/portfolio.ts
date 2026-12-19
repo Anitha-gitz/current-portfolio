@@ -508,22 +508,22 @@ export const certificatesList: CertificateItem[] = [
     tag: '1ST PRIZE · 2025',
   },
   {
-    title: 'Claude Code 101',
+    title: 'Claude Code 101 - Online course at official academy.claude.com',
     issuer: 'Anthropic',
     tag: 'BADGE',
   },
   {
-    title: 'Building with the Claude API',
+    title: 'Building with the Claude API - Online course at official academy.claude.com',
     issuer: 'Anthropic',
     tag: 'BADGE',
   },
   {
-    title: 'MongoDB Course',
+    title: 'MongoDB Course - Online course at official learn.mongodb.com',
     issuer: 'MongoDB',
     tag: 'DATABASE',
   },
   {
-    title: 'TCS iON Career Edge – Young Professional',
+    title: 'TCS iON Career Edge – Young Professional through Online (2025)',
     issuer: 'TCS iON',
     tag: 'PROFESSIONAL',
   },
@@ -533,7 +533,7 @@ export const certificatesList: CertificateItem[] = [
     tag: 'MERN',
   },
   {
-    title: 'AICTE Student Learning Assessment Certificate',
+    title: 'AICTE Student Learning Assessment Certificate (2025)',
     issuer: 'AICTE · High scores in Cloud, Graphics, DBMS & NLP',
     tag: 'ASSESSMENT',
   },

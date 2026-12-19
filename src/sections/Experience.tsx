@@ -65,7 +65,30 @@ function Experience() {
                   <MapPin size={14} />
                   <span>{exp.location}</span>
                 </div>
-
+                <div className="experience-tech-logos">
+                  {[
+                    { name: 'HTML5', icon: 'html5' },
+                    { name: 'CSS3', icon: 'css' },
+                    { name: 'JavaScript', icon: 'javascript' },
+                    { name: 'PHP', icon: 'php' },
+                    { name: 'Laravel', icon: 'laravel' },
+                    { name: 'React', icon: 'react' },
+                    { name: 'Node.js', icon: 'nodedotjs' },
+                    { name: 'MongoDB', icon: 'mongodb' },
+                    { name: 'SQL', icon: 'mysql' },
+                    { name: 'Tailwind CSS', icon: 'tailwindcss' },
+                    {name: 'claude', icon: 'claude'}
+                  ].map((tech) => (
+                    <div className="experience-tech-logo" key={tech.name}>
+                      <img
+                        src={`https://cdn.simpleicons.org/${tech.icon}`}
+                        alt={tech.name}
+                        title={tech.name}
+                      />
+                      <span>{tech.name}</span>
+                    </div>
+                  ))}
+                </div>
                 <div className="experience-highlights compact-stats">
                   {exp.highlights.map((highlight) => (
                     <div key={highlight.label}>

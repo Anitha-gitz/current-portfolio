@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import ScrollReveal from '../components/ScrollReveal'
 import { profileMeta } from '../data/portfolio'
+import { FaGithub, FaLinkedinIn } from 'react-icons/fa'
 
 const quickTopics = [
   'Full-Time Role',
@@ -119,27 +120,29 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="contact-socials">
-                <a
-                  href={profileMeta.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="contact-social-pill"
-                >
-                  <span>GitHub</span>
-                  <ArrowUpRight size={14} />
-                </a>
+            <div className="contact-socials">
+              <a
+                href={profileMeta.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="contact-social-pill"
+              >
+                <FaGithub size={17} />
+                <span>GitHub</span>
+                <ArrowUpRight size={14} />
+              </a>
 
-                <a
-                  href={profileMeta.linkedinUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="contact-social-pill"
-                >
-                  <span>LinkedIn</span>
-                  <ArrowUpRight size={14} />
-                </a>
-              </div>
+              <a
+                href={profileMeta.linkedinUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="contact-social-pill"
+              >
+                <FaLinkedinIn size={17} />
+                <span>LinkedIn</span>
+                <ArrowUpRight size={14} />
+              </a>
+            </div>
             </div>
           </ScrollReveal>
 

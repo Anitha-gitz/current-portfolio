@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   ArrowLeft,
@@ -76,6 +76,62 @@ export default function Projects({
     const delta = direction === 'right' ? 400 : -400
     el.scrollBy({ left: delta, behavior: 'smooth' })
   }
+
+    useEffect(() => {
+    const rail = railRef.current
+    if (!rail) return
+
+    let animationFrame: number
+    let position = 0
+    let lastTime = 0
+    let isPaused = false
+
+    const speed = 40
+
+    const track = rail.querySelector('.academic-project-track') as HTMLDivElement
+    if (!track) return
+
+    const animate = (time: number) => {
+      if (!lastTime) lastTime = time
+
+      const delta = time - lastTime
+      lastTime = time
+
+      if (!isPaused) {
+        position += (speed * delta) / 1000
+
+        const loopWidth = track.scrollWidth / 2
+
+        if (position >= loopWidth) {
+          position = 0
+        }
+
+        track.style.transform = `translateX(-${position}px)`
+      }
+
+      animationFrame = requestAnimationFrame(animate)
+    }
+
+    animationFrame = requestAnimationFrame(animate)
+
+    const pause = () => {
+      isPaused = true
+    }
+
+    const resume = () => {
+      isPaused = false
+      lastTime = 0
+    }
+
+    rail.addEventListener('mouseenter', pause)
+    rail.addEventListener('mouseleave', resume)
+
+    return () => {
+      cancelAnimationFrame(animationFrame)
+      rail.removeEventListener('mouseenter', pause)
+      rail.removeEventListener('mouseleave', resume)
+    }
+  }, [])
 
   return (
     <section className="section-padding projects-section" id="projects">
@@ -284,50 +340,52 @@ export default function Projects({
             </div>
 
             <div className="horizontal-project-rail" ref={railRef}>
-              {academicProjects.map((item) => {
-                const Icon = academicIconMap[item.iconName]
-                return (
-                  <article
-                    key={item.number}
-                    className={`rail-project-card ${item.featured ? 'featured' : ''}`}
-                  >
-                    <div className="academic-card-top">
-                      <div className="academic-icon">
-                        <Icon size={20} strokeWidth={1.7} />
+              <div className="academic-project-track">
+                {[...academicProjects, ...academicProjects].map((item, index) => {
+                  const Icon = academicIconMap[item.iconName]
+                  return (
+                    <article
+                      key={`${item.number}-${index}`}
+                      className={`rail-project-card ${item.featured ? 'featured' : ''}`}
+                    >
+                      <div className="academic-card-top">
+                        <div className="academic-icon">
+                          <Icon size={20} strokeWidth={1.7} />
+                        </div>
+                        {item.badge ? (
+                          <span className="academic-featured-badge">{item.badge}</span>
+                        ) : (
+                          <span className="academic-type-tag">{item.type}</span>
+                        )}
                       </div>
-                      {item.badge ? (
-                        <span className="academic-featured-badge">{item.badge}</span>
-                      ) : (
-                        <span className="academic-type-tag">{item.type}</span>
-                      )}
-                    </div>
 
-                    <div className="academic-meta-line">
-                      <span>{item.number} · {item.type}</span>
-                      <span className="academic-period">
-                        <CalendarDays size={12} />
-                        {item.period}
-                      </span>
-                    </div>
+                      <div className="academic-meta-line">
+                        <span>{item.number} · {item.type}</span>
+                        <span className="academic-period">
+                          <CalendarDays size={12} />
+                          {item.period}
+                        </span>
+                      </div>
 
-                    <h4>{item.name}</h4>
-                    <p className="academic-summary">{item.summary}</p>
-                    <p className="academic-details">{item.details}</p>
+                      <h4>{item.name}</h4>
+                      <p className="academic-summary">{item.summary}</p>
+                      <p className="academic-details">{item.details}</p>
 
-                    <div className="project-highlights compact">
-                      {item.highlights.map((h) => (
-                        <span key={h}>{h}</span>
-                      ))}
-                    </div>
+                      <div className="project-highlights compact">
+                        {item.highlights.map((h) => (
+                          <span key={h}>{h}</span>
+                        ))}
+                      </div>
 
-                    <div className="experience-tech academic-tech">
-                      {item.technologies.map((tech) => (
-                        <span key={tech}>{tech}</span>
-                      ))}
-                    </div>
-                  </article>
-                )
-              })}
+                      <div className="experience-tech academic-tech">
+                        {item.technologies.map((tech) => (
+                          <span key={tech}>{tech}</span>
+                        ))}
+                      </div>
+                    </article>
+                  )
+                })}
+              </div>
             </div>
           </div>
         </ScrollReveal>

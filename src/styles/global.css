@@ -1908,6 +1908,13 @@ button {
   margin-top: 18px;
 }
 
+.contact-social-pill img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
 .contact-social-pill {
   display: inline-flex;
   align-items: center;
@@ -3456,27 +3463,30 @@ button {
 }
 
 .horizontal-project-rail {
+  overflow: hidden;
+  width: 100%;
+}
+
+.academic-project-track {
   display: flex;
-  gap: 18px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding: 6px 2px 18px;
-  scrollbar-width: thin;
-  scrollbar-color: #7E2A54 rgba(255, 255, 255, 0.04);
+  width: max-content;
+  gap: 24px;
+  animation: academic-marquee 30s linear infinite;
+  will-change: transform;
 }
 
-.horizontal-project-rail::-webkit-scrollbar {
-  height: 7px;
+.rail-project-card {
+  flex: 0 0 390px;
 }
 
-.horizontal-project-rail::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.04);
-  border-radius: 999px;
-}
+@keyframes academic-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
 
-.horizontal-project-rail::-webkit-scrollbar-thumb {
-  background: linear-gradient(90deg, #642444 0%, #F2C14E 100%);
-  border-radius: 999px;
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
 .rail-project-card {
@@ -4091,6 +4101,44 @@ button {
   color: var(--text-primary);
 }
 
+.experience-tech-logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.experience-tech-logo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-card);
+  transition: all 0.25s ease;
+}
+
+.experience-tech-logo img {
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+}
+
+.experience-tech-logo span {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.experience-tech-logo:hover {
+  border-color: var(--gold-border);
+  transform: translateY(-3px);
+}
+
+.experience-tech-logo:hover span {
+  color: var(--gold);
+}
 
 /* ===================================================
    WEB DEVELOPER · 4-COLUMN COMPACT CARDS + MODAL
