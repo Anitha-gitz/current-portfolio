@@ -10,6 +10,7 @@ import Skills from "./sections/Skills"
 import Projects from "./sections/Projects"
 import Education from "./sections/Education"
 import Contact from "./sections/Contact"
+import Chatbot from "./components/Chatbot"
 
 function App() {
   const [projectFilter, setProjectFilter] = useState<string>('All')
@@ -51,6 +52,7 @@ function App() {
         <Contact />
       </main>
       <Footer />
+      <Chatbot />
     </>
   )
 }
