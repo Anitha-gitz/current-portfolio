@@ -51,31 +51,41 @@ export default function Contact() {
     }
   }
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+
+const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
   event.preventDefault()
 
   setLoading(true)
   setError('')
 
   try {
-    const apiUrl = import.meta.env.VITE_API_URL
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY
 
-    if (!apiUrl) {
-      throw new Error('Email service configuration is missing.')
+    if (!accessKey) {
+      throw new Error('Web3Forms access key is missing.')
     }
 
-    const response = await fetch(`${apiUrl}/api/contact`, {
+    const response = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        Accept: 'application/json',
       },
-      body: JSON.stringify(formData),
+      body: JSON.stringify({
+        access_key: accessKey,
+        name: formData.name,
+        email: formData.email,
+        subject: formData.subject,
+        message: formData.message,
+      }),
     })
 
     const result = await response.json()
 
-    if (!response.ok) {
-      throw new Error(result.message || 'Failed to send message.')
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.message || 'Failed to send message. Please try again.'
+      )
     }
 
     setSubmitted(true)
