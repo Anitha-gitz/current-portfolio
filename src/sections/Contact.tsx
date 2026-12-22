@@ -59,7 +59,7 @@ const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
   setError('')
 
   try {
-    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY ?? '61bf3699-1fd8-4e4a-af17-3be88d381f10';
 
     if (!accessKey) {
       throw new Error('Web3Forms access key is missing.')
