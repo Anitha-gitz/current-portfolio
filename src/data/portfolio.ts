@@ -1037,7 +1037,7 @@ export const academicProjects: AcademicProjectItem[] = [
     details:
       'Search and filter cars across categories, materials, types, and features. Built both frontend and backend along with an admin dashboard to view contact inquiries and add, update, or delete cars.',
     highlights: ['Multi-filter & search bar', 'Admin CRUD & inquiry panel', 'On-page SEO integration'],
-    technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'On-Page SEO'],
+    technologies: ['React.js','TypeScript', 'Node.js', 'Express.js', 'MongoDB', 'On-Page SEO'],
     iconName: 'car',
   },
   {

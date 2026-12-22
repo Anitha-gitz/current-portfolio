@@ -2095,6 +2095,11 @@ button {
   line-height: 1.7;
 }
 
+.contact-error {
+  color: #ef4444;
+  font-size: 13px;
+  margin-top: 8px;
+}
 
 /* ==============================
    FOOTER

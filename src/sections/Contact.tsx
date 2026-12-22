@@ -38,6 +38,8 @@ export default function Contact() {
   const [formData, setFormData] = useState<FormState>(initialFormState)
   const [submitted, setSubmitted] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
 
   const handleCopyEmail = async () => {
     try {
@@ -49,11 +51,48 @@ export default function Contact() {
     }
   }
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  event.preventDefault()
+
+  setLoading(true)
+  setError('')
+
+  try {
+    const apiUrl = import.meta.env.VITE_API_URL
+
+    if (!apiUrl) {
+      throw new Error('Email service configuration is missing.')
+    }
+
+    const response = await fetch(`${apiUrl}/api/contact`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(formData),
+    })
+
+    const result = await response.json()
+
+    if (!response.ok) {
+      throw new Error(result.message || 'Failed to send message.')
+    }
+
     setSubmitted(true)
     setFormData(initialFormState)
+
+  } catch (error) {
+    console.error('Contact form error:', error)
+
+    setError(
+      error instanceof Error
+        ? error.message
+        : 'Something went wrong. Please try again.'
+    )
+  } finally {
+    setLoading(false)
   }
+}
 
   return (
     <section className="contact-section section-padding" id="contact">
@@ -260,14 +299,19 @@ export default function Contact() {
                       }
                     />
                   </div>
-
+                  {error && (
+                    <p className="contact-error" role="alert">
+                      {error}
+                    </p>
+                  )}
                   <motion.button
                     type="submit"
                     className="hero-btn primary-btn contact-submit-btn"
-                    whileHover={{ y: -3, scale: 1.01 }}
-                    whileTap={{ scale: 0.98 }}
+                    whileHover={!loading ? { y: -3, scale: 1.01 } : {}}
+                    whileTap={!loading ? { scale: 0.98 } : {}}
+                    disabled={loading}
                   >
-                    Send Message
+                    {loading ? 'Sending...' : 'Send Message'}
                     <Send size={15} />
                   </motion.button>
                 </form>
