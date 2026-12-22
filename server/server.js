@@ -8,6 +8,7 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 
 // Gemini AI configuration
 const ai = new GoogleGenAI({
@@ -17,16 +18,62 @@ if (!process.env.GEMINI_API_KEY) {
   console.warn("Warning: GEMINI_API_KEY is missing.");
 }
 
-// Middleware
-app.use(cors({
-  origin: process.env.CLIENT_URL || "http://localhost:5173",
-}));
+// Allowed CORS origins (supports comma-separated CLIENT_URL env var)
+const defaultOrigins = [
+  "https://anitha-gitz.github.io",
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+];
+const envOrigins = (process.env.CLIENT_URL || "")
+  .split(",")
+  .map((o) => o.trim().replace(/\/+$/, ""))
+  .filter(Boolean);
+const allowedOrigins = Array.from(new Set([...defaultOrigins, ...envOrigins]));
 
-app.use(express.json({ limit: "100kb" }));
+app.use(
+  cors({
+    origin(origin, callback) {
+      // Allow requests with no origin (curl, health checks, server-to-server)
+      if (!origin || allowedOrigins.includes(origin.replace(/\/+$/, ""))) {
+        return callback(null, true);
+      }
+      return callback(new Error("Not allowed by CORS"));
+    },
+    methods: ["GET", "POST", "OPTIONS"],
+    allowedHeaders: ["Content-Type"],
+  })
+);
+
+app.use(express.json({ limit: "250kb" }));
+
+// Health check routes
+app.get("/", (req, res) => {
+  res.json({
+    success: true,
+    message: "Portfolio API is running!",
+    chatConfigured: Boolean(process.env.GEMINI_API_KEY),
+  });
+});
+
+app.get("/api/health", (req, res) => {
+  res.json({
+    success: true,
+    status: "ok",
+    chatConfigured: Boolean(process.env.GEMINI_API_KEY),
+    model: GEMINI_MODEL,
+  });
+});
 
 // Gemini Portfolio Chatbot API
 app.post("/api/chat", async (req, res) => {
   try {
+    if (!process.env.GEMINI_API_KEY) {
+      return res.status(503).json({
+        success: false,
+        message: "GEMINI_API_KEY is not configured on the server yet.",
+      });
+    }
+
     const { message, portfolioContext } = req.body;
 
     // Validate request
@@ -52,7 +99,7 @@ app.post("/api/chat", async (req, res) => {
     const context = JSON.stringify(portfolioContext);
 
     const response = await ai.models.generateContent({
-      model: "gemini-3.5-flash-lite",
+      model: GEMINI_MODEL,
       contents: `
 PORTFOLIO INFORMATION:
 ${context}
@@ -65,8 +112,8 @@ ${message.trim()}
 You are Anitha's AI portfolio assistant.
 
 Your purpose is to answer visitors' questions about Anitha's
-professional profile, skills, experience, education, certificates,
-projects, and technical background.
+professional profile, skills, experience, education,
+certificates, projects, and technical background.
 
 Rules:
 1. Use the supplied portfolio information as your source of truth.
@@ -96,13 +143,12 @@ Rules:
       success: true,
       reply,
     });
-
   } catch (error) {
     console.error("Gemini chatbot error:", error);
 
     return res.status(500).json({
       success: false,
-      message: "The AI assistant is temporarily unavailable.",
+      message: "The AI assistant is temporarily unavailable. Please try again shortly.",
     });
   }
 });
@@ -116,20 +162,11 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-// Check server status
-app.get("/", (req, res) => {
-  res.json({
-    success: true,
-    message: "Portfolio Email API is running!",
-  });
-});
-
 // Contact API
 app.post("/api/contact", async (req, res) => {
   try {
     const { name, email, subject, message } = req.body;
 
-    // Validate fields
     if (!name || !email || !subject || !message) {
       return res.status(400).json({
         success: false,
@@ -145,7 +182,7 @@ app.post("/api/contact", async (req, res) => {
     ) {
       return res.status(400).json({
         success: false,
-        message: "Invalid Data, Type Characters only.",
+        message: "Invalid data. Please type text characters only.",
       });
     }
 
@@ -172,7 +209,6 @@ app.post("/api/contact", async (req, res) => {
       });
     }
 
-    // Send email
     await transporter.sendMail({
       from: `"Portfolio Contact" <${process.env.EMAIL_USER}>`,
       to: process.env.EMAIL_USER,
@@ -181,7 +217,7 @@ app.post("/api/contact", async (req, res) => {
       text: `
 Hello Anitha,
 
-You received message from your portfolio.
+You received a message from your portfolio.
 
 Name: ${cleanName}
 Email: ${cleanEmail}
@@ -196,7 +232,6 @@ ${cleanMessage}
       success: true,
       message: "Your message has been sent successfully!",
     });
-
   } catch (error) {
     console.error("Email sending error:", error);
 
@@ -209,5 +244,5 @@ ${cleanMessage}
 
 // Start server
 app.listen(PORT, () => {
-  console.log(`Email API running at http://localhost:${PORT}`);
+  console.log(`Portfolio API running on port ${PORT}`);
 });
