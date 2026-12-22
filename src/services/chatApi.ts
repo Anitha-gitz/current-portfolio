@@ -38,9 +38,10 @@ const portfolioContext = {
   learningProjects,
 };
 
+const DEFAULT_PROD_API_URL = "https://anitha-portfolio-api.onrender.com";
 const rawApiUrl = (import.meta.env.VITE_API_URL || "").trim().replace(/\/+$/, "");
 const API_BASE_URL =
-  rawApiUrl || (import.meta.env.DEV ? "http://localhost:5000" : "");
+  rawApiUrl || (import.meta.env.DEV ? "http://localhost:5000" : DEFAULT_PROD_API_URL);
 
 export const sendChatMessage = async (message: string): Promise<string> => {
   if (!API_BASE_URL) {
